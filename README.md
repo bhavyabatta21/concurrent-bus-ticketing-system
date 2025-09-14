@@ -1,37 +1,43 @@
 # Concurrent Bus Ticketing System
 
-A concurrency-safe ticketing system that simulates a bus depot. The system supports issuing tickets, boarding groups, transferring tickets across buses, using/expiring tickets, and maintaining an audit log of all operations. All actions are atomic and respect strict capacity constraints.
+A **simple, serializable-based approach** to building a concurrency-safe bus depot.  
+All operations (issue, board, transfer, use, expire) run as atomic transactions, so the system is easy to reason about, correct by construction, and naturally extensible to more advanced concurrency models later.
 
 ---
 
-## 🚀 Key Features
-- **Thread-safe operations** – prevents race conditions under heavy concurrency.  
-- **Atomic multi-ticket ops** – either all succeed or none (no partial results).  
-- **Audit logging** – reconstructs the current state of buses and tickets.  
-- **Capacity enforcement** – prevents over-boarding and invalid transfers.  
-- **Linearizability** – clear commit points ensure correctness in concurrent execution.  
+## 🚀 Key Benefits
+- **Correctness first** – a serializable baseline makes it easy to prove safety and consistency.  
+- **Atomic multi-ticket ops** – no partial results; either all updates succeed or none do.  
+- **Predictable behavior** – linearizable commit points ensure actions are intuitive even under concurrency.  
+- **Audit logging** – complete history to reconstruct state and debug issues.  
+- **Capacity enforcement** – no over-boarding or invalid ticket states.  
 
 ---
 
 ## ⚙️ Technical Highlights
-- Implemented in **Java** with fine-grained concurrency control.  
-- Uses well-defined **linearization points** for safety and correctness.  
-- Applies **design patterns** for atomic multi-object updates.  
-- Includes **unit tests** to validate correctness under contention.  
+- Implemented in **Java** with clear concurrency control primitives.  
+- Straightforward **serializable-style design** before exploring finer-grained or lock-free approaches.  
+- Includes **unit tests** to validate correctness under heavy concurrency.  
 
 ---
 
 ## 🧪 Demo Scenarios
-- **Concurrent boarding**: multiple threads boarding tickets simultaneously without violating capacity.  
-- **Atomic transfer**: ticket is always removed from source bus *before* added to destination bus.  
-- **Audit replay**: reconstruct bus + ticket state from logs at any point in time.  
+- **Concurrent boarding**: multiple threads boarding tickets without race conditions.  
+- **Atomic transfer**: ticket always removed from source bus before being added to destination.  
+- **Audit replay**: reconstruct the state of tickets and buses at any point.  
 
 ---
 
-## 📊 Why It’s Interesting
-This project demonstrates:  
-- Designing **thread-safe systems** from scratch.  
-- Ensuring **atomicity, consistency, and recoverability** in concurrent environments.  
-- Applying **systems-level thinking** around linearizability, fairness, and deadlock avoidance.  
+## 📊 Why Start Simple
+This design uses a **serializable approach** (coarse-grained lock + atomic transactions):  
+- Easier to **prove correctness** and maintain invariants.  
+- Provides a **baseline** to compare against future refinements (async workers, lock-free).  
+- Reduces **mental overhead** for debugging and onboarding new engineers.  
 
 ---
+
+## 🔮 Next Steps
+Future directions for deeper concurrency:  
+- **Fine-grained locks** for better parallelism.  
+- **Async APIs** with per-bus workers (actor-style model).  
+- **Lock-free variants** using CAS for scalability under contention.  
